@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Your Notifications</h2>
+        {% if notifications %}
+            <a href="{% url 'notifications:clear' %}" class="btn btn-secondary">Clear All</a>
+        {% endif %}
+    </div>
+
+    {% if notifications %}
+        <ul style="list-style: none; padding: 0;">
+            {% for notification in notifications %}
+                <li style="border-bottom: 1px solid #eee; padding: 15px 0;">
+                    <a href="{{ notification.link }}" style="text-decoration: none; color: #333;">
+                        <p style="font-weight: bold; margin: 0;">{{ notification.message }}</p>
+                        <small style="color: #888;">{{ notification.created_at|date:"M d, Y, P" }}</small>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no new notifications.</p>
+    {% endif %}
+{% endblock %}

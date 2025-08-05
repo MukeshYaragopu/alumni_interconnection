@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Alumni{% endblock %}
+
+{% block content %}
+    <style>
+        .browse-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1;
+            max-width: 400px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .search-form .btn {
+            padding: 10px 16px;
+            background-color: #2b2b2b;
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .search-form .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .alumni-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .alumni-item {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: background 0.2s ease;
+        }
+
+        .alumni-item:hover {
+            background: #f1f1f1;
+        }
+
+        .alumni-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 20px;
+            border: 2px solid #2b2b2b;
+        }
+
+        .alumni-info a.name-link {
+            font-size: 16px;
+            font-weight: bold;
+            color: #222;
+            text-decoration: none;
+        }
+
+        .alumni-info a.name-link:hover {
+            color: #0056b3;
+        }
+
+        .alumni-info p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+
+    <div class="browse-container">
+        <h2>Browse Alumni</h2>
+
+        <form method="get" class="search-form">
+            <input type="text" name="q" placeholder="Search alumni by name, company, or role..." value="{{ request.GET.q }}">
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        {% if alumni %}
+            <ul class="alumni-list">
+                {% for alum in alumni %}
+                    {% if alum.alumni_profile %}
+                        <li class="alumni-item">
+                            <a href="{% url 'users:alumni_detail' alum.pk %}">
+                                {% if alum.alumni_profile.profile_picture %}
+                                    <img src="{{ alum.alumni_profile.profile_picture.url }}" alt="{{ alum.name }}">
+                                {% else %}
+                                    <img src="/media/default.jpg" alt="{{ alum.name }}">
+                                {% endif %}
+                            </a>
+                            <div class="alumni-info">
+                                <a href="{% url 'users:alumni_detail' alum.pk %}" class="name-link">{{ alum.name }}</a>
+                                <p>{{ alum.alumni_profile.current_company|default:"N/A" }} ({{ alum.alumni_profile.graduation_year|default:"N/A" }})</p>
+                            </div>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="text-align:center; color: #777;">No alumni found yet.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Alumni Student Interconnection{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto; padding: 60px 30px; text-align: center;">
+    <h1 style="font-size: 36px; font-weight: 700; color: #2c3e50; margin-bottom: 20px;">
+        👋 Welcome to <span style="color: #007bff;">Alumni Student Interconnection</span>
+    </h1>
+    <p style="font-size: 18px; color: #555; line-height: 1.6; margin-bottom: 40px;">
+        Connect with alumni, explore career paths, placements, and areas of focus.
+        Join communities, engage in discussions, and participate in one-to-one chats to build your future!
+    </p>
+
+    {% if not user.is_authenticated %}
+    <div style="margin-top: 20px;">
+        <a href="{% url 'users:register' %}" class="btn" style="
+            background-color: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 16px;
+        ">🚀 Register Now</a>
+
+        <a href="{% url 'users:login' %}" class="btn" style="
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+        ">🔐 Login</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

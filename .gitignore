@@ -1,0 +1,20 @@
+# Git Ignore for Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+
+# Venv
+venv/
+env/
+
+# Database
+db.sqlite3
+
+# Media and static files
+media/
+staticfiles/
+
+# Secrets and settings
+.env
+alumni_interconnection/settings.py

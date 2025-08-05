@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Profile{% endblock %}
+
+{% block content %}
+    <h2>Update Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3>User Details</h3>
+        <p>{{ user_form.name.label_tag }}{{ user_form.name }}</p>
+
+        <h3>Profile Details</h3>
+        {% if user.user_type == 'student' %}
+        <p>{{ profile_form.major.label_tag }}{{ profile_form.major }}</p>
+        <p>{{ profile_form.year_of_study.label_tag }}{{ profile_form.year_of_study }}</p>
+        <p>{{ profile_form.interests.label_tag }}{{ profile_form.interests }}</p>
+        <p>{{ profile_form.bio.label_tag }}{{ profile_form.bio }}</p>
+        {% elif user.user_type == 'alumni' %}
+        <p>{{ profile_form.college_name.label_tag }}{{ profile_form.college_name }}</p>
+        <p>{{ profile_form.graduation_year.label_tag }}{{ profile_form.graduation_year }}</p>
+        <p>{{ profile_form.current_company.label_tag }}{{ profile_form.current_company }}</p>
+        <p>{{ profile_form.position.label_tag }}{{ profile_form.position }}</p>
+        <p>{{ profile_form.industry.label_tag }}{{ profile_form.industry }}</p>
+        <p>{{ profile_form.linkedin_url.label_tag }}{{ profile_form.linkedin_url }}</p>
+        <p>{{ profile_form.bio.label_tag }}{{ profile_form.bio }}</p>
+        {% endif %}
+        
+        <p>
+            Current Photo: 
+            {% if profile_form.instance.profile_picture %}
+                <img src="{{ profile_form.instance.profile_picture.url }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+            {% else %}
+                <img src="/media/default.jpg" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+            {% endif %}
+        </p>
+
+        <p>
+            {{ profile_form.profile_picture.label_tag }}
+            {{ profile_form.profile_picture }}
+            {{ profile_form.profile_picture.help_text }}
+            {% if profile_form.profile_picture.instance.profile_picture %}
+            <p>{{ profile_form.profile_picture.clear_checkbox_label }} {{ profile_form.profile_picture.clear }}</p>
+            {% endif %}
+        </p>
+        
+        <button type="submit" class="btn">Update Profile</button>
+    </form>
+{% endblock %}

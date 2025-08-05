@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <style>
+        body {
+            background: #f4f6f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-wrapper {
+            max-width: 500px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+
+        form p {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        #alumni_fields {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: #007BFF;
+            color: #fff;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hide username field */
+        #div_id_username {
+            display: none;
+        }
+    </style>
+
+    <div class="form-wrapper">
+        <h2>Create an Account</h2>
+        <form method="post">
+            {% csrf_token %}
+
+            <h3>Account Details</h3>
+            {{ user_form.as_p }}
+
+            <div id="alumni_fields">
+                <h3>Alumni Details</h3>
+                {{ alumni_profile_form.as_p }}
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userTypeSelect = document.getElementById('id_user_type');
+            const alumniFields = document.getElementById('alumni_fields');
+
+            function toggleAlumniFields() {
+                if (userTypeSelect.value === 'alumni') {
+                    alumniFields.style.display = 'block';
+                } else {
+                    alumniFields.style.display = 'none';
+                }
+            }
+
+            userTypeSelect.addEventListener('change', toggleAlumniFields);
+
+            // Run on load in case 'alumni' is already selected
+            toggleAlumniFields();
+        });
+    </script>
+{% endblock %}

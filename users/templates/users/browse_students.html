@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Students{% endblock %}
+
+{% block content %}
+    <style>
+        .browse-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1;
+            max-width: 400px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .search-form .btn {
+            padding: 10px 16px;
+            background-color: #2b2b2b;
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .search-form .btn:hover {
+            background-color: #218838;
+        }
+
+        .student-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .student-item {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: background 0.2s ease;
+        }
+
+        .student-item:hover {
+            background: #f1f1f1;
+        }
+
+        .student-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 20px;
+            border: 2px solid #2b2b2b;
+        }
+
+        .student-info a.name-link {
+            font-size: 16px;
+            font-weight: bold;
+            color: #222;
+            text-decoration: none;
+        }
+
+        .student-info a.name-link:hover {
+            color: #28a745;
+        }
+
+        .student-info p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+
+    <div class="browse-container">
+        <h2>Browse Students</h2>
+
+        <form method="get" class="search-form">
+            <input type="text" name="q" placeholder="Search students by name or major..." value="{{ request.GET.q }}">
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        {% if students %}
+            <ul class="student-list">
+                {% for student in students %}
+                    {% if student.student_profile %}
+                        <li class="student-item">
+                            <a href="{% url 'users:student_detail' student.pk %}">
+                                {% if student.student_profile.profile_picture %}
+                                    <img src="{{ student.student_profile.profile_picture.url }}" alt="{{ student.name }}">
+                                {% else %}
+                                    <img src="/media/default.jpg" alt="{{ student.name }}">
+                                {% endif %}
+                            </a>
+                            <div class="student-info">
+                                <a href="{% url 'users:student_detail' student.pk %}" class="name-link">{{ student.name }}</a>
+                                <p>{{ student.student_profile.major|default:"N/A" }} (Year {{ student.student_profile.year_of_study|default:"N/A" }})</p>
+                            </div>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="text-align: center; color: #777;">No students found yet.</p>
+        {% endif %}
+    </div>
+{% endblock %}

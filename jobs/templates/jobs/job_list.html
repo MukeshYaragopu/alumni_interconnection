@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Jobs and Internships{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto; padding: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2 style="font-size: 28px; color: #333;">💼 Jobs and Internships</h2>
+        <a href="{% url 'jobs:create' %}" class="btn" style="
+            background-color: #2b2b2b;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        ">
+            ➕ Post a New Job
+        </a>
+    </div>
+
+    {% if jobs %}
+        <ul style="list-style-type: none; padding: 0;">
+            {% for job in jobs %}
+                <li style="background-color: #f9f9f9; margin-bottom: 20px; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                    <h3 style="margin: 0 0 10px; color: #222;">{{ job.title }} <span style="color: #666;">@ {{ job.company }}</span></h3>
+                    <p style="color: #444; margin-bottom: 15px;">{{ job.description|truncatewords:50 }}</p>
+                    <a href="{{ job.application_link }}" class="btn" target="_blank" style="
+                        background-color: #6C757D;
+                        color: white;
+                        padding: 8px 14px;
+                        border-radius: 4px;
+                        text-decoration: none;
+                        font-size: 13px;
+                    ">
+                        🔗 Apply Now
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color: #666; font-size: 16px;">No jobs have been posted yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}My Inbox{% endblock %}
+
+{% block content %}
+    <h2 style="margin-bottom: 20px;">📥 My Inbox</h2>
+
+    {% if conversations %}
+        <ul style="list-style: none; padding: 0;">
+            {% for conv in conversations %}
+                <li style="background-color: #f9f9f9; margin-bottom: 15px; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: background 0.3s;">
+                    <a href="{% url 'chat:conversation' conv.user.pk %}" style="text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 1.1em;">{{ conv.user.username }}</strong><br>
+                            <span style="color: #555;">
+                                "{{ conv.last_message.content|truncatechars:50 }}"
+                            </span><br>
+                            <small style="color: #888;">{{ conv.last_message.timestamp|timesince }} ago</small>
+                        </div>
+                        {% if not conv.last_message.is_read and conv.last_message.receiver == user %}
+                            <span style="background-color: #ff3b30; color: white; padding: 4px 10px; border-radius: 50px; font-size: 0.8em;">New</span>
+                        {% endif %}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div style="margin-top: 30px; text-align: center; font-size: 1.1em; color: #555;">
+            <p>📭 You have no conversations yet.</p>
+            <p>Start chatting with 
+                <a href="{% url 'users:browse_alumni' %}" class="clean-link" style="font-weight: bold; color: #007bff;">Alumni</a> or 
+                <a href="{% url 'users:browse_students' %}" class="clean-link" style="font-weight: bold; color: #007bff;">Students</a>!
+            </p>
+        </div>
+    {% endif %}
+{% endblock %}

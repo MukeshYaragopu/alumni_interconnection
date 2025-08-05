@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ community.name }}{% endblock %}
+
+{% block content %}
+    <div style="padding: 20px; background-color: #fdfdfd; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="font-size: 28px; color: #333; font-weight: 600; margin-bottom: 10px;">
+            {{ community.name }}
+        </h2>
+        <p style="font-size: 15px; color: #555; margin-bottom: 30px;">
+            {{ community.description }}
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="font-size: 22px; color: #444;">💬 Threads</h3>
+            <a href="{% url 'communities:create_thread' community.pk %}" class="btn" style="
+                background-color: #007bff;
+                color: #fff;
+                padding: 10px 18px;
+                border-radius: 5px;
+                text-decoration: none;
+                font-size: 14px;
+            ">
+                ➕ Start New Thread
+            </a>
+        </div>
+
+        {% if threads %}
+            <ul style="list-style: none; padding: 0;">
+                {% for thread in threads %}
+                    <li style="
+                        margin-bottom: 20px;
+                        padding: 15px;
+                        border: 1px solid #ddd;
+                        border-radius: 8px;
+                        background-color: #fafafa;
+                        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+                        transition: box-shadow 0.2s ease-in-out;
+                    " onmouseover="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow='0 1px 3px rgba(0,0,0,0.05)'">
+                        <a href="{% url 'communities:thread_detail' thread.pk %}" style="font-size: 18px; color: #007bff; text-decoration: none; font-weight: 500;">
+                            {{ thread.title }}
+                        </a>
+                        <p style="margin-top: 5px; font-size: 13px; color: #666;">
+                            Started by <strong>{{ thread.creator.username }}</strong> on {{ thread.created_at|date:"M d, Y" }}
+                        </p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="color: #888; font-style: italic;">No threads in this community yet. Be the first to start one!</p>
+        {% endif %}
+    </div>
+{% endblock %}

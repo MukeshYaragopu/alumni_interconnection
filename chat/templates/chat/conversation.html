@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Chat with {{ other_user.name|default:other_user.username }}{% endblock %}
+
+{% block content %}
+    <h2 style="margin-bottom: 20px;">💬 Chat with <strong>{{ other_user.name|default:other_user.username }}</strong></h2>
+
+    <div class="chat-messages" style="max-height: 400px; overflow-y: auto; border: 1px solid #ddd; padding: 15px; border-radius: 10px; background: #fdfdfd; margin-bottom: 25px;">
+        {% if messages %}
+            {% for message in messages %}
+                <div style="
+                    margin-bottom: 15px;
+                    display: flex;
+                    justify-content: {% if message.sender == user %}flex-end{% else %}flex-start{% endif %};
+                ">
+                    <div style="
+                        background-color: {% if message.sender == user %}#dcf8c6{% else %}#f1f0f0{% endif %};
+                        padding: 10px 15px;
+                        border-radius: 20px;
+                        max-width: 70%;
+                        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+                    ">
+                        <p style="margin: 0; font-size: 0.95em; color: #333;">
+                            {{ message.content }}
+                        </p>
+                        <span style="font-size: 0.75em; color: #888; display: block; margin-top: 5px; text-align: right;">
+                            {{ message.timestamp|date:"M d, Y h:i A" }}
+                        </span>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: #666; font-style: italic;">No messages in this conversation yet. Start chatting!</p>
+        {% endif %}
+    </div>
+
+    <h3 style="margin-bottom: 10px;">Send a Message</h3>
+    <form method="post" action="{% url 'chat:send_message' other_user.pk %}" style="margin-bottom: 20px;">
+        {% csrf_token %}
+        <div style="margin-bottom: 10px;">
+            <textarea name="content" placeholder="Type your message..." rows="2" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;"></textarea>
+        </div>
+        <button type="submit" class="btn" style="background-color: #2b2b2b">
+            Send
+        </button>
+    </form>
+
+    <a href="{% url 'chat:inbox' %}" class="btn btn-secondary" style="margin-top: 20px; display: inline-block;">
+    ← Back to Inbox
+</a>
+{% endblock %}
